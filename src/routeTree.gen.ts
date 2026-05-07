@@ -9,8 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WishRouteImport } from './routes/wish'
+import { Route as GiftRouteImport } from './routes/gift'
+import { Route as FireworksRouteImport } from './routes/fireworks'
+import { Route as CakeRouteImport } from './routes/cake'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WishRoute = WishRouteImport.update({
+  id: '/wish',
+  path: '/wish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftRoute = GiftRouteImport.update({
+  id: '/gift',
+  path: '/gift',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FireworksRoute = FireworksRouteImport.update({
+  id: '/fireworks',
+  path: '/fireworks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CakeRoute = CakeRouteImport.update({
+  id: '/cake',
+  path: '/cake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +43,72 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/fireworks': typeof FireworksRoute
+  '/gift': typeof GiftRoute
+  '/wish': typeof WishRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/fireworks': typeof FireworksRoute
+  '/gift': typeof GiftRoute
+  '/wish': typeof WishRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/fireworks': typeof FireworksRoute
+  '/gift': typeof GiftRoute
+  '/wish': typeof WishRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
+  id: '__root__' | '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CakeRoute: typeof CakeRoute
+  FireworksRoute: typeof FireworksRoute
+  GiftRoute: typeof GiftRoute
+  WishRoute: typeof WishRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wish': {
+      id: '/wish'
+      path: '/wish'
+      fullPath: '/wish'
+      preLoaderRoute: typeof WishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift': {
+      id: '/gift'
+      path: '/gift'
+      fullPath: '/gift'
+      preLoaderRoute: typeof GiftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fireworks': {
+      id: '/fireworks'
+      path: '/fireworks'
+      fullPath: '/fireworks'
+      preLoaderRoute: typeof FireworksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cake': {
+      id: '/cake'
+      path: '/cake'
+      fullPath: '/cake'
+      preLoaderRoute: typeof CakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +121,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CakeRoute: CakeRoute,
+  FireworksRoute: FireworksRoute,
+  GiftRoute: GiftRoute,
+  WishRoute: WishRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
