@@ -10,14 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WishRouteImport } from './routes/wish'
+import { Route as TeddyRouteImport } from './routes/teddy'
+import { Route as SurpriseRouteImport } from './routes/surprise'
 import { Route as GiftRouteImport } from './routes/gift'
 import { Route as FireworksRouteImport } from './routes/fireworks'
+import { Route as FinaleRouteImport } from './routes/finale'
 import { Route as CakeRouteImport } from './routes/cake'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MemoryVideoRouteImport } from './routes/memory.video'
+import { Route as MemoryPhotoRouteImport } from './routes/memory.photo'
+import { Route as MemoryLetterRouteImport } from './routes/memory.letter'
 
 const WishRoute = WishRouteImport.update({
   id: '/wish',
   path: '/wish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeddyRoute = TeddyRouteImport.update({
+  id: '/teddy',
+  path: '/teddy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurpriseRoute = SurpriseRouteImport.update({
+  id: '/surprise',
+  path: '/surprise',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftRoute = GiftRouteImport.update({
@@ -30,6 +46,11 @@ const FireworksRoute = FireworksRouteImport.update({
   path: '/fireworks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FinaleRoute = FinaleRouteImport.update({
+  id: '/finale',
+  path: '/finale',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CakeRoute = CakeRouteImport.update({
   id: '/cake',
   path: '/cake',
@@ -40,43 +61,116 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MemoryVideoRoute = MemoryVideoRouteImport.update({
+  id: '/memory/video',
+  path: '/memory/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoryPhotoRoute = MemoryPhotoRouteImport.update({
+  id: '/memory/photo',
+  path: '/memory/photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoryLetterRoute = MemoryLetterRouteImport.update({
+  id: '/memory/letter',
+  path: '/memory/letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cake': typeof CakeRoute
+  '/finale': typeof FinaleRoute
   '/fireworks': typeof FireworksRoute
   '/gift': typeof GiftRoute
+  '/surprise': typeof SurpriseRoute
+  '/teddy': typeof TeddyRoute
   '/wish': typeof WishRoute
+  '/memory/letter': typeof MemoryLetterRoute
+  '/memory/photo': typeof MemoryPhotoRoute
+  '/memory/video': typeof MemoryVideoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cake': typeof CakeRoute
+  '/finale': typeof FinaleRoute
   '/fireworks': typeof FireworksRoute
   '/gift': typeof GiftRoute
+  '/surprise': typeof SurpriseRoute
+  '/teddy': typeof TeddyRoute
   '/wish': typeof WishRoute
+  '/memory/letter': typeof MemoryLetterRoute
+  '/memory/photo': typeof MemoryPhotoRoute
+  '/memory/video': typeof MemoryVideoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cake': typeof CakeRoute
+  '/finale': typeof FinaleRoute
   '/fireworks': typeof FireworksRoute
   '/gift': typeof GiftRoute
+  '/surprise': typeof SurpriseRoute
+  '/teddy': typeof TeddyRoute
   '/wish': typeof WishRoute
+  '/memory/letter': typeof MemoryLetterRoute
+  '/memory/photo': typeof MemoryPhotoRoute
+  '/memory/video': typeof MemoryVideoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
+  fullPaths:
+    | '/'
+    | '/cake'
+    | '/finale'
+    | '/fireworks'
+    | '/gift'
+    | '/surprise'
+    | '/teddy'
+    | '/wish'
+    | '/memory/letter'
+    | '/memory/photo'
+    | '/memory/video'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
-  id: '__root__' | '/' | '/cake' | '/fireworks' | '/gift' | '/wish'
+  to:
+    | '/'
+    | '/cake'
+    | '/finale'
+    | '/fireworks'
+    | '/gift'
+    | '/surprise'
+    | '/teddy'
+    | '/wish'
+    | '/memory/letter'
+    | '/memory/photo'
+    | '/memory/video'
+  id:
+    | '__root__'
+    | '/'
+    | '/cake'
+    | '/finale'
+    | '/fireworks'
+    | '/gift'
+    | '/surprise'
+    | '/teddy'
+    | '/wish'
+    | '/memory/letter'
+    | '/memory/photo'
+    | '/memory/video'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CakeRoute: typeof CakeRoute
+  FinaleRoute: typeof FinaleRoute
   FireworksRoute: typeof FireworksRoute
   GiftRoute: typeof GiftRoute
+  SurpriseRoute: typeof SurpriseRoute
+  TeddyRoute: typeof TeddyRoute
   WishRoute: typeof WishRoute
+  MemoryLetterRoute: typeof MemoryLetterRoute
+  MemoryPhotoRoute: typeof MemoryPhotoRoute
+  MemoryVideoRoute: typeof MemoryVideoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -86,6 +180,20 @@ declare module '@tanstack/react-router' {
       path: '/wish'
       fullPath: '/wish'
       preLoaderRoute: typeof WishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teddy': {
+      id: '/teddy'
+      path: '/teddy'
+      fullPath: '/teddy'
+      preLoaderRoute: typeof TeddyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surprise': {
+      id: '/surprise'
+      path: '/surprise'
+      fullPath: '/surprise'
+      preLoaderRoute: typeof SurpriseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift': {
@@ -102,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FireworksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/finale': {
+      id: '/finale'
+      path: '/finale'
+      fullPath: '/finale'
+      preLoaderRoute: typeof FinaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cake': {
       id: '/cake'
       path: '/cake'
@@ -116,15 +231,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/memory/video': {
+      id: '/memory/video'
+      path: '/memory/video'
+      fullPath: '/memory/video'
+      preLoaderRoute: typeof MemoryVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memory/photo': {
+      id: '/memory/photo'
+      path: '/memory/photo'
+      fullPath: '/memory/photo'
+      preLoaderRoute: typeof MemoryPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memory/letter': {
+      id: '/memory/letter'
+      path: '/memory/letter'
+      fullPath: '/memory/letter'
+      preLoaderRoute: typeof MemoryLetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CakeRoute: CakeRoute,
+  FinaleRoute: FinaleRoute,
   FireworksRoute: FireworksRoute,
   GiftRoute: GiftRoute,
+  SurpriseRoute: SurpriseRoute,
+  TeddyRoute: TeddyRoute,
   WishRoute: WishRoute,
+  MemoryLetterRoute: MemoryLetterRoute,
+  MemoryPhotoRoute: MemoryPhotoRoute,
+  MemoryVideoRoute: MemoryVideoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
