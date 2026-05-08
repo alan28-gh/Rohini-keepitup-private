@@ -1,10 +1,16 @@
-@import "tailwindcss" source(none);
-@source "../src";
+/* GOOGLE FONTS MUST BE FIRST */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap");
+
+/* TAILWIND IMPORTS */
+@import "tailwindcss" ;
 @import "tw-animate-css";
+
 
 @custom-variant dark (&:is(.dark *));
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap");
+/* ========================= */
+/* THEME */
+/* ========================= */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -13,6 +19,7 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -32,11 +39,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --color-rose-glow: var(--rose-glow);
   --color-pink-soft: var(--pink-soft);
   --color-lavender: var(--lavender);
   --color-cream: var(--cream);
   --color-gold: var(--gold);
+
   --font-display: "Cormorant Garamond", serif;
   --font-body: "Quicksand", sans-serif;
   --font-hand: "Caveat", cursive;
@@ -44,25 +53,35 @@
 
 :root {
   --radius: 1rem;
+
   --background: oklch(0.97 0.025 350);
   --foreground: oklch(0.32 0.06 340);
+
   --card: oklch(0.99 0.015 350 / 0.7);
   --card-foreground: oklch(0.32 0.06 340);
+
   --popover: oklch(0.99 0.01 350);
   --popover-foreground: oklch(0.32 0.06 340);
+
   --primary: oklch(0.72 0.16 0);
   --primary-foreground: oklch(0.99 0.005 0);
+
   --secondary: oklch(0.92 0.05 320);
   --secondary-foreground: oklch(0.32 0.06 340);
+
   --muted: oklch(0.94 0.02 340);
   --muted-foreground: oklch(0.5 0.04 340);
+
   --accent: oklch(0.85 0.08 320);
   --accent-foreground: oklch(0.32 0.06 340);
+
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.99 0.005 0);
+
   --border: oklch(0.9 0.03 340 / 0.5);
   --input: oklch(0.9 0.03 340);
   --ring: oklch(0.72 0.16 0);
+
   --rose-glow: oklch(0.78 0.18 5);
   --pink-soft: oklch(0.92 0.06 350);
   --lavender: oklch(0.85 0.07 310);
@@ -70,78 +89,315 @@
   --gold: oklch(0.85 0.14 85);
 }
 
-.dark { color-scheme: dark; }
+.dark {
+  color-scheme: dark;
+}
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+
+    /* ✨ smoother rendering */
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+
     overflow-x: hidden;
+
+    /* ✨ performance + smooth */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    background-attachment: fixed;
   }
-  h1, h2, h3, .font-display { font-family: var(--font-display); }
-  .font-hand { font-family: var(--font-hand); }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+
+  button,
+  a,
+  svg,
+  img {
+    user-select: none;
+  }
 }
 
+/* ✨ Floating animation */
 @keyframes float-up {
-  0% { transform: translateY(0) translateX(0); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: translateY(-120vh) translateX(var(--drift, 40px)); opacity: 0; }
-}
-@keyframes flutter {
-  0%, 100% { transform: translate(0,0) rotate(-5deg); }
-  50% { transform: translate(20px,-15px) rotate(5deg); }
-}
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 30px oklch(0.85 0.15 350 / 0.6), 0 0 80px oklch(0.85 0.15 350 / 0.3); }
-  50% { box-shadow: 0 0 60px oklch(0.85 0.15 350 / 0.9), 0 0 120px oklch(0.85 0.15 350 / 0.5); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes drift-bg {
-  0%, 100% { background-position: 0% 50%, 100% 50%, 50% 0%; }
-  50% { background-position: 100% 50%, 0% 50%, 50% 100%; }
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(
+      var(--drift, 40px),
+      -120vh,
+      0
+    );
+    opacity: 0;
+  }
 }
 
+/* 🦋 Butterfly */
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translate3d(20px, -15px, 0) rotate(5deg);
+  }
+}
+
+/* ✨ Glow */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 30px oklch(0.85 0.15 350 / 0.6),
+      0 0 80px oklch(0.85 0.15 350 / 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 50px oklch(0.85 0.15 350 / 0.8),
+      0 0 100px oklch(0.85 0.15 350 / 0.4);
+  }
+}
+
+/* ✨ Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 🌸 Background drift */
+@keyframes drift-bg {
+  0%,
+  100% {
+    background-position:
+      0% 50%,
+      100% 50%,
+      50% 0%;
+  }
+
+  50% {
+    background-position:
+      100% 50%,
+      0% 50%,
+      50% 100%;
+  }
+}
+
+/* ✨ soft floating */
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* 💖 fade */
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 🌸 Magical Background */
 .bg-magical {
   background:
-    radial-gradient(ellipse at 20% 20%, oklch(0.92 0.08 350 / 0.9), transparent 50%),
-    radial-gradient(ellipse at 80% 70%, oklch(0.88 0.08 310 / 0.8), transparent 55%),
-    radial-gradient(ellipse at 50% 100%, oklch(0.95 0.04 80 / 0.7), transparent 60%),
-    linear-gradient(135deg, oklch(0.97 0.025 350), oklch(0.95 0.04 320));
-  background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+    radial-gradient(
+      ellipse at 20% 20%,
+      oklch(0.92 0.08 350 / 0.9),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      oklch(0.88 0.08 310 / 0.8),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      oklch(0.95 0.04 80 / 0.7),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      oklch(0.97 0.025 350),
+      oklch(0.95 0.04 320)
+    );
+
+  background-size:
+    200% 200%,
+    200% 200%,
+    200% 200%,
+    100% 100%;
+
   animation: drift-bg 18s ease-in-out infinite;
 }
+
+/* ✨ Glass */
 .glass {
   background: oklch(1 0 0 / 0.55);
-  backdrop-filter: blur(20px) saturate(140%);
+
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
   border: 1px solid oklch(1 0 0 / 0.6);
-  box-shadow: 0 8px 40px oklch(0.7 0.15 350 / 0.18), inset 0 1px 0 oklch(1 0 0 / 0.7);
+
+  box-shadow:
+    0 8px 40px oklch(0.7 0.15 350 / 0.18),
+    inset 0 1px 0 oklch(1 0 0 / 0.7);
 }
+
+/* ✨ glow border */
 .glow-border {
-  box-shadow: 0 0 40px oklch(0.85 0.15 350 / 0.5), 0 0 100px oklch(0.85 0.15 350 / 0.25);
+  box-shadow:
+    0 0 40px oklch(0.85 0.15 350 / 0.5),
+    0 0 100px oklch(0.85 0.15 350 / 0.25);
+
   animation: glow-pulse 3s ease-in-out infinite;
 }
+
+/* 🌸 shimmer text */
 .text-shimmer {
-  background: linear-gradient(90deg, oklch(0.7 0.18 0), oklch(0.85 0.14 350), oklch(0.75 0.16 320), oklch(0.7 0.18 0));
+  background: linear-gradient(
+    90deg,
+    oklch(0.7 0.18 0),
+    oklch(0.85 0.14 350),
+    oklch(0.75 0.16 320),
+    oklch(0.7 0.18 0)
+  );
+
   background-size: 200% 100%;
+
   -webkit-background-clip: text;
   background-clip: text;
+
   color: transparent;
+
   animation: shimmer 4s linear infinite;
 }
+
+/* 💖 Magical button */
 .btn-magical {
-  background: linear-gradient(135deg, oklch(0.78 0.16 0), oklch(0.7 0.16 320));
+  background: linear-gradient(
+    135deg,
+    oklch(0.78 0.16 0),
+    oklch(0.7 0.16 320)
+  );
+
   color: oklch(0.99 0.005 0);
+
   padding: 0.85rem 2rem;
+
   border-radius: 9999px;
+
   font-weight: 600;
+
   letter-spacing: 0.02em;
-  box-shadow: 0 10px 30px oklch(0.7 0.18 0 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.4);
-  transition: transform 0.3s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s;
+
+  box-shadow:
+    0 10px 30px oklch(0.7 0.18 0 / 0.35),
+    inset 0 1px 0 oklch(1 0 0 / 0.4);
+
+  transition:
+    transform 0.3s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.3s,
+    opacity 0.3s;
+
+  will-change: transform;
+
+  transform: translateZ(0);
 }
-.btn-magical:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 40px oklch(0.7 0.18 0 / 0.55); }
-.btn-magical:active { transform: translateY(0) scale(0.98); }
+
+.btn-magical:hover {
+  transform: translateY(-2px) scale(1.03);
+
+  box-shadow:
+    0 18px 40px oklch(0.7 0.18 0 / 0.45);
+}
+
+.btn-magical:active {
+  transform: scale(0.98);
+}
+
+/* ✨ smooth floating */
+.float-soft {
+  animation: soft-float 4s ease-in-out infinite;
+}
+
+/* ✨ fade */
+.fade-soft {
+  animation: soft-fade 1s ease forwards;
+}
+
+/* 🚀 GPU optimization */
+.gpu {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* ✨ smoother media */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  display: block;
+
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* 🎀 scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 170, 210, 0.7);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
